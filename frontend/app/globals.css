@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body:    'Barlow', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --bg-base:      #0a0a0a;
+  --bg-surface:   #111111;
+  --bg-raised:    #181818;
+  --bg-overlay:   #202020;
+
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.18);
+
+  --text-primary:   #f0f0f0;
+  --text-secondary: #888888;
+  --text-tertiary:  #555555;
+
+  --accent-red:     #e8001c;
+  --accent-red-dim: rgba(232,0,28,0.15);
+  --accent-chrome:  #c0c0c0;
+  --accent-gold:    #f59e0b;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+
+.font-display { font-family: var(--font-display); }
+.font-mono    { font-family: var(--font-mono); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Racing number display ───────────────────────────────────────────────── */
+.racing-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+/* ── Stripe accent line ───────────────────────────────────────────────────── */
+.stripe-left {
+  border-left: 3px solid var(--accent-red);
+  padding-left: 12px;
+}
+
+.stripe-bottom {
+  border-bottom: 2px solid var(--accent-red);
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(232,0,28,0.25);
+  box-shadow: 0 0 0 1px rgba(232,0,28,0.1), 0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.racing-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.racing-table th {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.racing-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: background 0.15s ease;
+}
+
+.racing-table tbody tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+.racing-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Position badge ───────────────────────────────────────────────────────── */
+.pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+.pos-1 { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+.pos-2 { background: rgba(192,192,192,0.12); color: #c0c0c0; border: 1px solid rgba(192,192,192,0.25); }
+.pos-3 { background: rgba(176,141,87,0.12); color: #b08d57; border: 1px solid rgba(176,141,87,0.25); }
+.pos-n { background: rgba(255,255,255,0.04); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+
+/* ── iRating chip ────────────────────────────────────────────────────────── */
+.irating-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(232,0,28,0.08);
+  border: 1px solid rgba(232,0,28,0.2);
+  color: #ff6b7a;
+}
+
+/* ── SR chip ─────────────────────────────────────────────────────────────── */
+.sr-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: rgba(20,184,166,0.08);
+  border: 1px solid rgba(20,184,166,0.2);
+  color: #14b8a6;
+}
+
+/* ── FL / PP badges ──────────────────────────────────────────────────────── */
+.badge-fl { color: #a78bfa; font-size: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; }
+.badge-pp { color: #f59e0b; font-size: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.08em; }
+
+/* ── Nav active indicator ────────────────────────────────────────────────── */
+.nav-item {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+  padding-bottom: 2px;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-red);
+  transition: width 0.2s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: var(--text-primary);
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+/* ── Countdown digits ─────────────────────────────────────────────────────── */
+.countdown-digit {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.countdown-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* ── Divider with label ───────────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+/* ── Input / Select ──────────────────────────────────────────────────────── */
+.racing-input {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.racing-input:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(232,0,28,0.1);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--accent-red);
+  color: white;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover {
+  background: #ff1f38;
+  box-shadow: 0 0 20px rgba(232,0,28,0.4);
+}
+.btn-primary:active { background: #b0001a; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover { color: var(--text-primary); border-color: var(--border-strong); }
+
+/* ── Drop zone ───────────────────────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--border-default);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.drop-zone.drag-over {
+  border-color: var(--accent-red);
+  background: var(--accent-red-dim);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* ── Page transition ─────────────────────────────────────────────────────── */
+.page-enter { animation: fadeUp 0.4s ease forwards; }
+
+/* ── Stagger helpers ─────────────────────────────────────────────────────── */
+.stagger > * { opacity: 0; animation: fadeUp 0.45s ease forwards; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
